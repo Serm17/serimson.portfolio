@@ -51,69 +51,103 @@
     }
   });
   const pass = document.querySelector('.pass');
-  const pendulum = pass.querySelector('.pendulum');
-  let start, dragged, initialPull, pull, lastMove, velocity, swing;
+  let x = 0, y = 0, frame, grab, dragged = false;
+  const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
 
-  function settle(distance, speed) {
-    swing?.cancel();
-    if (motion.matches || !distance || !pendulum?.animate) return;
-    const strength = Math.min(1, distance / pass.offsetHeight * .8 + Math.abs(speed) * .18);
-    const amplitude = 1.4 + 5.6 * strength;
-    // Damped rotation around the strap, independent of the upward return.
-    const frames = Array.from({length: 91}, (_, i) => {
-      const t = i / 90;
-      const angle = -amplitude * Math.sin(5 * Math.PI * t) * Math.exp(-3.4 * t) * (1 - t * t);
-      return {transform: 'rotate(' + angle + 'deg)'};
-    });
-    swing = pendulum.animate(frames, {duration: 1550, easing: 'linear'});
+  function bounds() {
+    const rect = pass.getBoundingClientRect();
+    const w = rect.width, h = rect.height;
+    const left = rect.left - x;
+    return {w, h, min: Math.max(-1.25 * w, 12 - left),
+      max: Math.min(1.25 * w, document.documentElement.clientWidth - left - w * 1.21 - 10),
+      bottom: h * .68 + innerHeight * .34};
   }
-  function display(open) {
+
+  function place(dx, dy, limits) {
+    x = clamp(dx, limits.min, Math.max(0, limits.max));
+    y = dy;
+    const tilt = -11 * x / Math.max(1, limits.w);
+    pass.style.setProperty('--side', x + 'px');
+    pass.style.setProperty('--pull', y + 'px');
+    pass.style.setProperty('--tilt', tilt + 'deg');
+    pass.style.setProperty('--lean', tilt * .7 + 'deg');
+  }
+
+  function moveTo(open, vx = 0, vy = 0) {
+    cancelAnimationFrame(frame);
     pass.setAttribute('aria-pressed', String(open));
-    pass.style.setProperty('--pull', open ? 'calc(68% + min(16vh, 150px))' : '0px');
+    const limits = bounds();
+    const target = open ? limits.h * .68 + Math.min(innerHeight * .16, 150) : 0;
+    const x0 = x, y0 = y;
+    if (motion.matches || !limits.w) return place(0, target, limits);
+
+    // Couple the vertical recoil and damped lateral motion on the same clock.
+    const strength = Math.min(1, y0 / limits.h + Math.abs(vy) * .12);
+    const impulse = Math.abs(vx) > .14
+      ? clamp(vx * 95, -limits.w * .33, limits.w * .33)
+      : (x0 > 0 ? -1 : 1) * limits.w * .27 * strength;
+    const start = performance.now();
+    const duration = open ? .45 : 1.65;
+    function step(now) {
+      const t = Math.max(0, (now - start) / 1000);
+      if (t >= duration) return place(0, target, limits);
+      if (open) {
+        const remaining = (1 - t / duration) ** 3;
+        place(x0 * remaining, target + (y0 - target) * remaining, limits);
+      } else {
+        const u = Math.min(1, t / .92);
+        const lift = 1 - u * u * (3 - 2 * u);
+        const phase = 2 * Math.PI * t / .72;
+        const decay = Math.exp(-2.5 * t) * (1 - (t / duration) ** 2);
+        const side = (x0 * Math.cos(phase) + impulse * Math.sin(phase)) * decay;
+        const right = Math.max(1, limits.max);
+        const swing = x0 < 0 && side > 0 ? right * Math.tanh(side / right) : side;
+        place(swing, y0 * lift, limits);
+      }
+      frame = requestAnimationFrame(step);
+    }
+    frame = requestAnimationFrame(step);
   }
-  function syncMotion(){
-    swing?.cancel();
-    pass.classList.remove('drag');
-    display(false);
-  }
-  syncMotion();
-  motion.addEventListener('change', syncMotion);
+
   pass.onpointerdown = e => {
-    if (e.button || pass.disabled || !e.isPrimary) return;
-    swing?.cancel();
-    // Pick up from the current position, even during a return transition.
-    const y = new DOMMatrixReadOnly(getComputedStyle(pass).transform).m42;
-    initialPull = pull = Math.max(0, y + pass.getBoundingClientRect().height * .68);
-    lastMove = e.timeStamp;
-    velocity = 0;
-    start = e.clientY;
+    if (e.button || !e.isPrimary || grab) return;
+    cancelAnimationFrame(frame);
     dragged = false;
+    grab = {id:e.pointerId, sx:e.clientX, sy:e.clientY, x, y,
+      time:e.timeStamp, vx:0, vy:0, limits:bounds()};
     pass.setPointerCapture(e.pointerId);
   };
   pass.onpointermove = e => {
-    if (start === undefined || !pass.hasPointerCapture(e.pointerId)) return;
-    const delta = e.clientY - start;
-    if (Math.abs(delta) < 4 && !dragged) return;
+    if (!grab || e.pointerId !== grab.id) return;
+    const dx = e.clientX - grab.sx, dy = e.clientY - grab.sy;
+    if (!dragged && Math.hypot(dx, dy) < 4) return;
+    cancelAnimationFrame(frame);
     dragged = true;
     pass.classList.add('drag');
-    const next = Math.max(0, Math.min(initialPull + delta, pass.offsetHeight * .68 + innerHeight * .34));
-    velocity = .6 * velocity + .4 * (next - pull) / Math.max(5, e.timeStamp - lastMove);
-    lastMove = e.timeStamp;
-    pull = next;
-    pass.style.setProperty('--pull', pull + 'px');
+    const dt = Math.max(5, e.timeStamp - grab.time);
+    const prevX = x, prevY = y;
+    place(grab.x + dx, clamp(grab.y + dy, 0, grab.limits.bottom), grab.limits);
+    grab.vx = .5 * (grab.vx + (x - prevX) / dt);
+    grab.vy = .5 * (grab.vy + (y - prevY) / dt);
+    grab.time = e.timeStamp;
   };
   pass.onlostpointercapture = e => {
-    start = undefined;
+    if (!grab || e.pointerId !== grab.id) return;
+    const freshness = Math.exp(-Math.max(0, e.timeStamp - grab.time) / 80);
     pass.classList.remove('drag');
-    if (dragged) {
-      display(false);
-      settle(pull, velocity * Math.exp(-Math.max(0, e.timeStamp - lastMove) / 80));
-    }
+    if (dragged) moveTo(false, grab.vx * freshness, grab.vy * freshness);
+    grab = null;
   };
   pass.onclick = e => {
-    if (dragged && e.detail) return;
-    const closing = pass.getAttribute('aria-pressed') === 'true';
-    display(!closing);
-    if (closing) settle(pass.offsetHeight * .8, 0);
+    if (!dragged || !e.detail) moveTo(pass.getAttribute('aria-pressed') !== 'true');
   };
+  function reset() {
+    cancelAnimationFrame(frame);
+    grab = null;
+    pass.classList.remove('drag');
+    pass.setAttribute('aria-pressed', 'false');
+    place(0, 0, bounds());
+  }
+  motion.addEventListener('change', reset);
+  window.addEventListener('resize', reset);
 })();
