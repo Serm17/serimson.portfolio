@@ -51,12 +51,28 @@
     }
   });
   const pass = document.querySelector('.pass');
-  let start, dragged, initialPull;
+  const pendulum = pass.querySelector('.pendulum');
+  let start, dragged, initialPull, pull, lastMove, velocity, swing;
+
+  function settle(distance, speed) {
+    swing?.cancel();
+    if (motion.matches || !distance || !pendulum?.animate) return;
+    const strength = Math.min(1, distance / pass.offsetHeight * .8 + Math.abs(speed) * .18);
+    const amplitude = 1.4 + 5.6 * strength;
+    // Damped rotation around the strap, independent of the upward return.
+    const frames = Array.from({length: 91}, (_, i) => {
+      const t = i / 90;
+      const angle = -amplitude * Math.sin(5 * Math.PI * t) * Math.exp(-3.4 * t) * (1 - t * t);
+      return {transform: 'rotate(' + angle + 'deg)'};
+    });
+    swing = pendulum.animate(frames, {duration: 1550, easing: 'linear'});
+  }
   function display(open) {
     pass.setAttribute('aria-pressed', String(open));
     pass.style.setProperty('--pull', open ? 'calc(68% + min(16vh, 150px))' : '0px');
   }
   function syncMotion(){
+    swing?.cancel();
     pass.classList.remove('drag');
     display(false);
   }
@@ -64,8 +80,12 @@
   motion.addEventListener('change', syncMotion);
   pass.onpointerdown = e => {
     if (e.button || pass.disabled || !e.isPrimary) return;
-    initialPull = pass.getAttribute('aria-pressed') === 'true'
-      ? pass.offsetHeight * .68 + Math.min(innerHeight * .16, 150) : 0;
+    swing?.cancel();
+    // Pick up from the current position, even during a return transition.
+    const y = new DOMMatrixReadOnly(getComputedStyle(pass).transform).m42;
+    initialPull = pull = Math.max(0, y + pass.getBoundingClientRect().height * .68);
+    lastMove = e.timeStamp;
+    velocity = 0;
     start = e.clientY;
     dragged = false;
     pass.setPointerCapture(e.pointerId);
@@ -76,14 +96,24 @@
     if (Math.abs(delta) < 4 && !dragged) return;
     dragged = true;
     pass.classList.add('drag');
-    pass.style.setProperty('--pull', Math.max(0,Math.min(initialPull + delta,pass.offsetHeight*.68 + innerHeight*.34)) + 'px');
+    const next = Math.max(0, Math.min(initialPull + delta, pass.offsetHeight * .68 + innerHeight * .34));
+    velocity = .6 * velocity + .4 * (next - pull) / Math.max(5, e.timeStamp - lastMove);
+    lastMove = e.timeStamp;
+    pull = next;
+    pass.style.setProperty('--pull', pull + 'px');
   };
-  pass.onlostpointercapture = () => {
+  pass.onlostpointercapture = e => {
     start = undefined;
     pass.classList.remove('drag');
-    if (dragged) display(false);
+    if (dragged) {
+      display(false);
+      settle(pull, velocity * Math.exp(-Math.max(0, e.timeStamp - lastMove) / 80));
+    }
   };
   pass.onclick = e => {
-    if (!dragged || !e.detail) display(pass.getAttribute('aria-pressed') !== 'true');
+    if (dragged && e.detail) return;
+    const closing = pass.getAttribute('aria-pressed') === 'true';
+    display(!closing);
+    if (closing) settle(pass.offsetHeight * .8, 0);
   };
 })();

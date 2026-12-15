@@ -40,6 +40,7 @@ a:hover,summary:hover{color:var(--hint)}
 .pass:focus{outline:none}
 .pass:focus-visible .card-face{outline:3px solid var(--hint);outline-offset:5px}
 .pass.drag{cursor:grabbing;transition:none}
+.pendulum{position:absolute;inset:0;transform-origin:71% -20%;pointer-events:none}
 .holder{position:absolute;inset:0;transform:rotate(6.5deg);transform-origin:50% 100%;pointer-events:none}
 .card-face{
  position:absolute;inset:0;border-radius:6cqw;overflow:hidden;text-align:left;
