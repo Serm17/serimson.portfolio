@@ -1,0 +1,52 @@
+#try{display:none;--red:#c92f24;background:#0a0e11;color:#f2f4f7;font:16px/1.55 "Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+#try:target+main{display:none}
+#try:target{display:grid;grid-template-columns:clamp(210px,21vw,295px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:16px;max-width:1480px;margin:auto;height:100dvh;min-height:480px;padding:18px clamp(16px,3vw,48px) 28px}
+#try header,#try aside>div,.buddy,.modes,.line,#options{display:flex;align-items:center;gap:12px}
+#try header{grid-column:1/-1;color:#bcc5cd;gap:24px}
+#try header strong{font:bold 28px Arial;color:#ff483d}
+#try header a,#info,#reset{margin-left:auto}
+#try aside,.room{background:#14191e;border-radius:12px;padding:20px;overflow:auto}
+#try button,.modes a,.line input,.reply,.mine,#try .buddy b{border-radius:9px;background:#22292f;padding:12px 20px;font-weight:bold}
+#try button:hover,.modes a:hover{filter:brightness(1.25);color:white}
+#try button[aria-pressed=true],#try .buddy b,#try .line button:enabled,#try .mine{background:var(--red);color:white}
+#try #info{padding:1px 7px;font-size:22px}
+#try #partner{margin-top:22px;background:#382328;text-align:left;width:100%;padding:16px 10px}
+#try .buddy b{font:bold 21px Arial;padding:10px 14px}
+#try small,#guide{display:block;color:#b8c2ce;font-size:14px;font-weight:400}
+#guide[hidden]{display:none}
+.room{display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:16px clamp(16px,2vw,32px);min-width:0}
+.room>.buddy{border-bottom:1px solid #343b42;padding-bottom:16px;font-weight:bold;font-size:19px}
+#try #reset{background:#352326;color:#ff968d;padding:8px 16px;font-size:15px}
+#historyLog{overflow:auto;padding:24px 6px;scrollbar-width:thin}
+.reply,.mine{width:fit-content;max-width:90%;padding:16px 24px;margin:8px 0 18px;background:#2b3339;font-size:18px}
+.mine{margin-left:auto;white-space:pre-wrap}
+#options{margin-top:36px;flex-wrap:wrap}
+#options button{padding:17px 26px;flex:1}
+.modes{margin:14px 0;flex-wrap:wrap}
+.modes button,.modes a{font-size:15px}
+.line input{border:none;flex:1;min-width:0;font:inherit;color:white}
+.line input::placeholder{color:#b1b8c0}
+.line button:disabled{cursor:default;color:#aab0b7}
+#composer small{margin-top:10px;font-size:13px}
+.movies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr));gap:12px;padding:4px}
+#try .film{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;padding:18px}
+.film span{font-size:14px;color:#e6e9eb}
+#try dialog{border:1px solid #414952;border-radius:14px;padding:26px;width:min(90%,480px);background:#171d23}
+#try dialog::backdrop{background:#000b}
+#try dialog button{float:right;padding:2px 12px;font-size:24px}
+#try dialog h2{margin:4px 0 12px;font-size:22px}
+@media(max-width:760px){
+#try:target{grid-template-columns:100%;padding:12px 10px;gap:12px;font-size:14px;min-height:390px}
+#try aside{display:none}
+#try header{gap:10px;font-size:12px}#try header strong{font-size:21px}
+.room{padding:12px}.room>.buddy{font-size:16px;padding-bottom:10px}
+#try #reset,#try small{font-size:12px}
+#options{margin-top:16px;display:grid;gap:8px}
+#options button,.reply,.mine,#try .line input,#try .line button{padding:12px;font-size:15px}
+#try .line input{font-size:16px}
+.modes,.line{gap:6px}
+#try .modes>*{font-size:12px;padding:9px 5px;text-align:center;flex:auto}
+#historyLog{padding:12px 5px}
+.movies{grid-template-columns:1fr}
+#try .film{padding:12px;gap:3px}
+}

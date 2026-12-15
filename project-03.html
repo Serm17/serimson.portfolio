@@ -20,8 +20,32 @@
 <meta property="og:image" content="https://sonserim.me.kr/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "@id": "https://sonserim.me.kr/project-03.html#project", "url": "https://sonserim.me.kr/project-03.html", "name": "CineVerse | 대화로 보고 싶은 영화 한 편을 고르는 과정 — 손세림", "description": "손세림이 프론트엔드 구현과 캐릭터 대화 설정에 참여한 팀 프로젝트입니다. 첫 추천을 빠르게 제시하고 후속 대화로 영화 후보를 좁히는 과정을 소개합니다.", "contributor": {"@type": "Person", "name": "손세림", "@id": "https://sonserim.me.kr/#person"}}</script>
+<link rel="stylesheet" href="/assets/buddy.css">
+<script defer src="/assets/buddy.js"></script>
 </head>
 <body class="contents">
+<section id="try" aria-label="CineVerse 영화 추천 채팅">
+ <header><strong>CineVerse</strong> 영화 추천 채팅 <a href="/#projects">프로젝트 목록</a></header>
+ <aside>
+  <div>대화 상대 <button id="info" aria-label="대화 상대 안내" aria-expanded="false" aria-controls="guide">＋</button></div>
+  <button class="buddy" id="partner"><b>C</b><span>CineBuddy<small>영화 안내자</small></span></button>
+  <p id="guide" hidden>이번 체험에서는 시네버디가 여섯 편 중에서 기분과 장르에 맞는 영화를 골라 드려요.</p>
+ </aside>
+ <div class="room">
+  <div class="buddy"><b>C</b><span>CineBuddy<small>영화 안내자</small></span><button id="reset">대화 초기화</button></div>
+  <div id="historyLog" role="log" aria-label="대화 기록" tabindex="0">
+   <small>시네버디</small>
+   <div class="reply">오늘은 어떤 영화를 보고 싶으세요?</div>
+   <div id="options"></div>
+  </div>
+  <form id="composer">
+   <div class="modes"><button type="button" aria-pressed="true">오늘의 기분</button><button type="button" aria-pressed="false">장르 추천</button><a href="/project-03.html">프로젝트 살펴보기</a></div>
+   <div class="line"><input id="message" aria-label="시네버디에게 메시지 보내기" placeholder="시네버디에게 메시지 보내기" autocomplete="off" maxlength="200"><button disabled>전송</button></div>
+   <small>미리 준비한 영화 6편으로 추천 과정을 체험할 수 있어요.</small>
+  </form>
+ </div>
+ <dialog aria-labelledby="filmTitle"><form method="dialog"><button aria-label="닫기">×</button></form><h2 id="filmTitle"></h2><small></small><p></p></dialog>
+</section>
 <main>
   <div class="hero">
     <p class="eyebrow">AI MOVIE RECOMMENDATION</p>
@@ -31,7 +55,7 @@
     <p>영화를 고르기 전부터 취향을 길게 입력하면 탐색이 더 길어질 수 있습니다. 팀은 첫 후보를 빠르게 보여 주고 대화로 조건을 좁히는 방식을 택했습니다.</p>
     <details class="flow"><summary>추천 흐름 예시 보기</summary>
       <ol><li>기분 입력 · “오늘은 가볍게 웃고 싶어.”</li><li>후보 조정 · 코미디 후보를 보고 “90분 안에 끝나는 걸로”라고 덧붙입니다.</li><li>선택 · 조건에 맞는 후보의 줄거리를 읽고 한 편을 고릅니다.</li></ol>
-      <p>이해를 돕기 위한 예시입니다. 현재 공개 체험 대신 <a href="/CineVerse/product-conversation.html#flow">대화 설계 자료</a>에서 단계별 동작을 확인할 수 있습니다.</p>
+      <p>이해를 돕기 위한 예시입니다. <a href="#try">영화 추천 채팅</a>과 <a href="/CineVerse/product-conversation.html#flow">대화 설계 자료</a>에서 단계별 동작을 확인할 수 있습니다.</p>
     </details></div>
   </div>
   <nav aria-labelledby="pages-title">

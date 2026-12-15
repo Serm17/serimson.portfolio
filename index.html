@@ -104,7 +104,8 @@
 }
 </script>
 <link rel="stylesheet" href="/assets/serim.css?v=5">
-<script defer src="/assets/serim.js?v=5"></script>
+<link rel="stylesheet" href="/assets/home.css">
+<script defer src="/assets/home.js"></script>
 <link rel="stylesheet" href="/assets/renewal.css?v=1">
 </head>
 <body class="home" id="home">
@@ -112,38 +113,41 @@
 <header class="mast wrap">
  <a class="brand" href="#home"><span class="desktop">SERIM SON</span><span class="mobile">손세림</span></a>
  <button type="button" id="toggle" aria-controls="menu" aria-expanded="false">메뉴</button>
- <nav id="menu" aria-label="주요 메뉴"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+ <nav id="menu" aria-label="주요 메뉴"><a href="#projects">프로젝트</a><a href="#about">소개</a><a href="#contact">연락</a></nav>
 </header>
 <main id="main">
- <section class="intro-home wrap">
-  <div>
-   <p class="tag"><span class="mobile">AI </span>SERVICE PLANNER</p>
+ <section class="spot wrap" aria-label="손세림과 프로젝트 소개">
+  <div class="pitch">
    <h1>Hi, I’m <em>Serim.</em></h1>
-   <p class="statement">AI 서비스 기획자 손세림입니다. 사용자가 선택을 망설이는 지점을 찾아 화면과 대화 흐름을 설계합니다.</p>
-   <div class="actions"><a href="#projects">프로젝트 보기</a><a href="#about">About me</a></div>
+   <div class="switcher" role="group" aria-label="슬라이드 선택">
+    <button aria-pressed="true" data-url="/about.html" data-title="About Serim" data-question="">About Serim</button>
+    <button aria-pressed="false" data-url="/project-03.html#try" data-title="오늘 볼 영화 골라 보기" data-question="영화 한 편 고르는 데, 영화 한 편 볼 시간을 쓴 적 있나요?">CineVerse</button>
+    <button aria-pressed="false" data-url="/project-02.html#compare" data-title="리뉴얼 과정 살펴보기" data-question="지금 보고 있는 이 홈페이지도 하나의 프로젝트라면요?">Portfolio Renewal</button>
+    <button aria-pressed="false" data-url="/TravelGEO/places.html" data-title="여행 상품 실험하기" data-question="분명히 판매 중인 여행 상품을 AI는 왜 찾지 못할까요?">Travel GEO</button>
+   </div>
+   <p id="question" aria-live="polite" hidden></p>
+   <p class="bio">안녕하세요, 서비스 기획자 손세림입니다.<br>일상에서 고민했던 순간을 담아 봤어요.</p>
+   <div class="links"><a id="start" href="/about.html">About Serim</a><a href="#projects">프로젝트 요약 보기</a></div>
   </div>
-  <button type="button" class="pass" aria-label="손세림 사원증 내려 보기" aria-pressed="false"> 
-    <span class="pendulum" aria-hidden="true">
-      <span class="holder">
-        <span class="lanyard"></span>
-        <span class="buckle"></span>
-        <span class="card-face">
-          <span class="photo-space"></span>
-          <b>SERIM SON</b>
-          <span class="role">AI SERVICE PLANNER</span>
-          <span class="barcode"></span>
-        </span>
-        <span class="clasp"></span>
-      </span>
-    </span>
-  </button>
+  <div class="badge">
+   <button id="flip" aria-expanded="false" aria-controls="bioBack"><img src="/assets/serim-id.png" alt="손세림 AI 서비스 기획자 사원증"><span>뒤집어 보기 ↻</span></button>
+   <div id="bioBack" hidden>
+    <button id="front"><strong>About Me</strong><span>🧗 취미 부자</span>클라이밍, 뜨개질, 운동, 새로운 취미 수집하기
+    <span>🎮 관심사</span>퍼즐·전략·협동 게임, AI 서비스, 캐릭터 콘텐츠
+    <span>💙 좋아하는 것</span>귀여운 것들, 애니메이션, 무언가를 직접 만드는 시간
+    <span>💭 성격</span>호기심이 많고, 궁금한 건 직접 해봐야 직성이 풀리는 편
+    <small>앞면 보기 ↻</small></button>
+    <a href="/about.html">경력 보기 →</a>
+   </div>
+  </div>
  </section>
  <section id="projects" class="wrap" tabindex="-1">
-  <div class="heading"><h2>Selected work</h2><p>어떤 문제를 어떻게 풀었을까?</p></div>
-  <a class="work" href="/project-03.html"><span>01</span><strong>CineVerse</strong><span>대화로 보고 싶은 영화 한 편을 고르는 과정</span></a>
-  <a class="work" href="/project-02.html"><span>02</span><strong>Portfolio Renewal</strong><span>기획 경험이 보이도록 포트폴리오를 다시 설계하다</span></a>
-  <a class="work" href="/project-01.html"><span>03</span><strong>Travel GEO</strong><span>AI는 여행 상품의 출발일과 방문지를 구분할까?</span></a>
-</section>
+  <h2>어떤 것부터 해 볼까요?</h2>
+  <article class="choice"><a href="/project-03.html#try"><span>01</span><strong>기분만 말해도 영화를 고를 수 있을까?</strong><small><b>CineVerse</b> 화면 구현과 대화 설정 참여</small></a><a href="/project-03.html" aria-label="CineVerse 근거 보기">근거 보기 ↗</a></article>
+  <article class="choice"><a href="/project-02.html#compare"><span>02</span><strong>이 사이트는 전에는 어땠을까?</strong><small><b>Portfolio Renewal</b> 정보 구조와 화면 설계</small></a><a href="/project-02.html#decision" aria-label="Portfolio Renewal 근거 보기">근거 보기 ↗</a></article>
+  <article class="choice"><a href="/TravelGEO/places.html"><span>03</span><strong>도톤보리에 가는 상품을 찾을 수 있을까?</strong><small><b>Travel GEO</b> 검색 실험 설계와 결과 분석</small></a><a href="/project-01.html" aria-label="Travel GEO 근거 보기">근거 보기 ↗</a></article>
+  <a href="/about.html">손세림의 경력 보기 →</a>
+ </section>
  <section id="about" class="wrap" tabindex="-1">
   <p class="tag">ABOUT</p><h2>I’m Serim.</h2>
   <p class="statement">웹디자인과 퍼블리싱을 경험했습니다. 기획할 때는 사용자가 막히는 지점과 해결 여부를 판단할 기준을 함께 기록합니다.</p>
