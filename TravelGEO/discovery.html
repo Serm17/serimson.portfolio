@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://sonserim.me.kr/TravelGEO/discovery.html">
   <link rel="icon" href="/favicon.svg">
   <link rel="stylesheet" href="/assets/serim.css">
-  <link rel="stylesheet" href="/assets/travel-geo.css?v=overview2">
+  <link rel="stylesheet" href="/assets/travel-geo.css?v=dates3">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Article",
@@ -81,35 +81,21 @@
   <p>“페이지를 못 읽는다”보다 <strong>Query → 정확한 상품/Event 매핑이 불안정하다</strong>는 쪽으로 문제 범위를 좁혔습니다.</p>
     </section>
     <section id="events" class="detail-block" aria-labelledby="events-title">
-      <h2 id="events-title"><span>03 · DEPARTURE DATES</span>출발일 13개를 비교한 결과</h2>
-      <p>같은 상품군에도 출발일이 다른 여러 판매 Event가 존재합니다. 그래서 “상품을 찾았는가?”보다 한 단계 더 나아가 <strong>사용자가 말한 날짜와 정확히 같은 출발 Event를 찾는가</strong>를 확인했습니다.</p>
-
-  <div class="finding-grid">
-    <article class="finding-card">
-      <span class="num">01</span>
-      <h3>Exact</h3>
-      <p>질문한 날짜와 정확히 같은 Event가 직접 노출</p>
-      <div class="code-chip">1 / 13</div>
-      <p class="result-note">13개 실제 판매일 중 정확한 출발 Event가 노출된 경우 1개</p>
-    </article>
-    <article class="finding-card">
-      <span class="num">02</span>
-      <h3>Wrong-date</h3>
-      <p>같은 상품군이지만 다른 출발일 Event가 노출</p>
-      <div class="code-chip">1 / 13</div>
-      <p class="result-note">13개 실제 판매일 중 다른 날짜의 Event가 노출된 경우 1개</p>
-    </article>
-    <article class="finding-card">
-      <span class="num">03</span>
-      <h3>Indirect / Miss</h3>
-      <p>상품군·목록만 노출되거나 해당 Event를 찾지 못함</p>
-      <div class="code-chip">5 + 6 / 13</div>
-      <p class="result-note">13개 실제 판매일 중 간접 노출 5개, 해당 Event 미노출 6개</p>
-    </article>
-  </div>
-
-  <p class="date-event-observation"><strong>관찰:</strong> JOP1190 상품군의 실제 판매일 13개를 탐색했을 때 Exact 1, Wrong-date 1, Indirect 5, Miss 6이 섞였습니다.</p>
-  <p class="date-event-observation">상품 상세 페이지에는 정확한 출발일이 기재되어 있었지만, 출발일이 다른 상품들도 페이지 제목과 설명이 거의 동일했습니다. 이로 인해 <strong>AI가 사용자가 요청한 출발일에 맞는 상품을 구분하기 어려울 것이라는 가설</strong>을 세웠습니다.</p>
+      <h2 id="events-title"><span>03 · DEPARTURE DATES</span>출발일 13개 중 요청한 회차가 바로 나온 건 1건이었습니다</h2>
+      <p>여행상품 JOP1190의 출발일 13개를 하나씩 검색해, 요청한 날짜의 상품이 검색 결과에 바로 나오는지 확인했습니다.</p>
+      <table aria-label="JOP1190 출발일 13개 검색 결과">
+        <thead>
+          <tr><th scope="col">검색 결과</th><th scope="col">판정 기준</th><th scope="col">건수</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">출발일 일치</th><td>요청한 날짜에 출발하는 상품이 바로 나왔습니다.</td><td>1건</td></tr>
+          <tr><th scope="row">출발일 불일치</th><td>같은 상품이지만 출발일이 달랐습니다.</td><td>1건</td></tr>
+          <tr><th scope="row">간접 노출</th><td>상품군이나 목록만 나와서 출발일을 다시 확인해야 했습니다.</td><td>5건</td></tr>
+          <tr><th scope="row">미노출</th><td>요청한 출발 회차를 찾지 못했습니다.</td><td>6건</td></tr>
+        </tbody>
+      </table>
+      <p>상품 페이지 내부에는 정확한 출발일이 있었지만, 여러 회차의 페이지 제목과 검색 설명은 서로 비슷했습니다.</p>
+      <p class="departure-question">출발일을 검색 조건으로 따로 비교하면 원하는 회차를 더 정확히 찾을 수 있을까?</p>
     </section>
   </main>
   <footer class="container">
