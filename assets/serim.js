@@ -51,19 +51,21 @@
     }
   });
   const pass = document.querySelector('.pass');
-  let start, dragged;
+  let start, dragged, initialPull;
   function display(open) {
     pass.setAttribute('aria-pressed', String(open));
-    pass.style.setProperty('--pull', open ? pass.offsetHeight * .6 + 'px' : '0px');
+    pass.style.setProperty('--pull', open ? 'calc(68% + min(16vh, 150px))' : '0px');
   }
   function syncMotion(){
-    pass.disabled = motion.matches;
+    pass.classList.remove('drag');
     display(false);
   }
   syncMotion();
   motion.addEventListener('change', syncMotion);
   pass.onpointerdown = e => {
     if (e.button || pass.disabled || !e.isPrimary) return;
+    initialPull = pass.getAttribute('aria-pressed') === 'true'
+      ? pass.offsetHeight * .68 + Math.min(innerHeight * .16, 150) : 0;
     start = e.clientY;
     dragged = false;
     pass.setPointerCapture(e.pointerId);
@@ -74,7 +76,7 @@
     if (Math.abs(delta) < 4 && !dragged) return;
     dragged = true;
     pass.classList.add('drag');
-    pass.style.setProperty('--pull', Math.max(0,Math.min(delta,pass.offsetHeight*.85)) + 'px');
+    pass.style.setProperty('--pull', Math.max(0,Math.min(initialPull + delta,pass.offsetHeight*.68 + innerHeight*.34)) + 'px');
   };
   pass.onlostpointercapture = () => {
     start = undefined;
