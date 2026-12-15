@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://sonserim.me.kr/TravelGEO/departure.html">
   <link rel="icon" href="/favicon.svg">
   <link rel="stylesheet" href="/assets/serim.css">
-  <link rel="stylesheet" href="/assets/travel-geo.css">
+  <link rel="stylesheet" href="/assets/travel-geo.css?v=departure6">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Article",
@@ -32,7 +32,7 @@
 }</script>
   <script defer src="/assets/serim.js"></script>
 </head>
-<body class="cine">
+<body class="cine departure">
   <a class="skip" href="#main">본문 바로가기</a>
   <header class="container"><a class="brand" href="/project-01.html" aria-label="Travel GEO 목차">TRAVEL GEO</a><p>프로젝트 포트폴리오 · 출발일 식별 실험</p></header>
   <main id="main" class="container">
@@ -49,35 +49,25 @@
     </ol></nav>
     <section id="design" class="detail-block" aria-labelledby="design-title">
       <h2 id="design-title"><span>01 · EXPERIMENT DESIGN</span>날짜 표기 방식 비교</h2>
-      <p><strong>실제 Google 알고리즘을 재현한 실험이 아닙니다</strong>. 동일한 문서 조건에서 “날짜 신호를 텍스트로 추가하는 것”과 “날짜를 별도 속성으로 분리해 정확 일치시키는 것”의 차이를 보기 위해 로컬 검색 환경을 만들었습니다.</p>
+      <p><strong>실제 Google 알고리즘을 재현한 실험이 아닙니다. 동일한 문서 조건에서 “날짜 신호를 텍스트로 추가하는 것”과 “날짜를 별도 속성으로 분리해 정확 일치시키는 것”의 차이를 보기 위해 로컬 검색 환경을 만들었습니다.</strong></p>
 
   <h3>V0 / V1 — meta description의 날짜 신호만 변경</h3>
   <p>title, og:title, canonical, 본문, 내부 데이터는 동일하게 두고 <strong>meta description 맨 앞에 정확한 출발일을 넣었는지</strong>만 바꿨습니다.</p>
 
   <div class="before-after wide">
-    <span class="ba-label">V0 · 기존</span>
+    <div><span class="ba-label">V0 · 기존</span>
     <pre class="ba-box mono" style="white-space:pre-wrap;overflow:auto;"><code>&lt;meta name="description"
-      content="[기존 상품 설명]"&gt;</code></pre>
+      content="[기존 상품 설명]"&gt;</code></pre></div>
 
-    <span class="ba-label">V1 · 날짜 텍스트 추가</span>
+    <div><span class="ba-label">V1 · 날짜 텍스트 추가</span>
     <pre class="ba-box after mono" style="white-space:pre-wrap;overflow:auto;"><code>&lt;meta name="description"
-      content="2026년 12월 9일 출발. [기존 상품 설명]"&gt;</code></pre>
+      content="2026년 12월 9일 출발. [기존 상품 설명]"&gt;</code></pre></div>
   </div>
   <p class="date-meta">※ 코드의 [기존 상품 설명]은 변경되지 않은 기존 문구를 축약해 표시한 것입니다.</p>
 
-  <h3>로컬 검색은 이렇게 비교했습니다</h3>
-  <pre class="ba-box mono" style="white-space:pre-wrap;overflow:auto;"><code># HTML에서 검색 신호 추출
-fields = {
-    "title": title_text,
-    "meta": meta_description,
-    "body": body_text
-}
-
-# char n-gram TF-IDF + cosine similarity
-# 가중치: title 3 / meta 2 / body 1
-score = title_score * 3 + meta_score * 2 + body_score</code></pre>
-
-  <p>이 검색기는 Google 복제품이 아니라 <strong>독립변수 하나가 lexical relevance에 어떤 차이를 만드는지 보기 위한 통제 장치</strong>였습니다.</p>
+  <h3>로컬 검색: 이렇게 비교했습니다</h3>
+  <p>HTML에서 페이지 제목, 메타 설명, 본문을 추출해 검색어와의 유사도를 계산했습니다.</p>
+  <pre class="ba-box mono"><code>score = title_score * 3 + meta_score * 2 + body_score</code></pre>
 
   <div class="metric-table-wrap" tabindex="0" role="region" aria-label="날짜 표기 방식 비교 비교표">
     <table class="metric-table">
@@ -96,7 +86,7 @@ score = title_score * 3 + meta_score * 2 + body_score</code></pre>
     </section>
     <section id="mismatch" class="detail-block" aria-labelledby="mismatch-title">
       <h2 id="mismatch-title"><span>02 · ERROR ANALYSIS</span>출발일이 어긋난 사례</h2>
-      <p>단일 Event에서 관련도가 올라간 것만으로는 충분하지 않았습니다. 실제 상황처럼 <strong>출발일이 다른 4개 Event를 동시에</strong> 넣고 정확한 날짜의 Event가 1위가 되는지 다시 확인했습니다.</p>
+      <p>상품 하나만 두고 점수가 오른 것만으로는 안심할 수 없었습니다. 출발일이 제각각인 4개 회차를 함께 넣어 두고, 원하는 날짜 회차가 1위로 뽑히는지 다시 따져봤습니다.</p>
 
   <div class="metric-table-wrap" tabindex="0" role="region" aria-label="출발일이 어긋난 사례 비교표">
     <table class="metric-table">
@@ -115,7 +105,7 @@ score = title_score * 3 + meta_score * 2 + body_score</code></pre>
     </section>
     <section id="filter" class="detail-block" aria-labelledby="filter-title">
       <h2 id="filter-title"><span>03 · DATE FILTER</span>출발일을 필수 조건으로 적용한 결과</h2>
-      <p>V2에서는 날짜를 검색 문자열 안의 단어로만 다루지 않고, <strong>각 여행 Event의 구조화된 출발일 속성</strong>으로 분리했습니다. HTML에는 schema.org의 <code>TouristTrip</code>과 <code>departureTime</code>을 사용하고, 로컬 Retrieval에서는 Query 날짜와 이 값을 정확히 비교했습니다.</p>
+      <p>V2에서는 날짜를 문장 속 단어로 두지 않고, 회차마다 출발일 값만 따로 떼어냈습니다. HTML엔 schema.org의 <code>TouristTrip</code>과 <code>departureTime</code>을 넣고, 로컬 검색에서는 질문에 담긴 날짜와 그 값을 곧바로 맞대어 비교했습니다.</p>
 
   <details class="sample"><summary>출발일 데이터 예시 보기</summary><pre class="ba-box mono" style="white-space:pre-wrap;overflow:auto;"><code>&lt;script type="application/ld+json"&gt;
 {
@@ -152,25 +142,25 @@ else:
   </div>
 
   <p><strong>V2 통제 후보군 Exact Event Resolution = 4/4 = 100%</strong></p>
-  <p><strong>하지만 “Schema를 넣었더니 검색 정확도가 100%가 됐다”는 뜻은 아닙니다.</strong> V2의 개선은 구조화된 <code>departureTime</code>을 읽고, Query 날짜와 정확히 일치하는 Event를 우선하도록 <strong>Retrieval 로직까지 직접 설계</strong>했기 때문에 발생했습니다. 실제 Google/AI Search 효과는 별도 실서비스 검증이 필요합니다.</p>
+  <p>그렇다고 스키마만 넣었더니 정확도가 100%가 됐다는 얘기는 아닙니다. <code>departureTime</code> 값을 따로 읽고, 질문 날짜랑 딱 맞는 회차를 먼저 끌어오도록 검색 로직까지 같이 손을 봤기 때문에 나온 결과입니다. 실제 Google이나 AI 검색에서도 똑같이 먹힐지는 실서비스에서 따로 확인해 봐야 합니다.</p>
     </section>
     <section id="findings" class="detail-block" aria-labelledby="findings-title">
       <h2 id="findings-title"><span>04 · FINDINGS</span>실험에서 확인한 점</h2>
       <div class="process-row">
-    <span>01<br><strong>False Negative</strong></span><b>→</b>
-    <span>02<br><strong>Retrieval 분리</strong></span><b>→</b>
-    <span>03<br><strong>Date-to-Event Gap</strong></span><b>→</b>
-    <span>04<br><strong>통제 실험</strong></span>
-  </div>
-  <ul class="plain-list">
-    <li>페이지에 정보가 존재하는 것과 일반 Query에서 해당 Event가 검색되는 것은 다른 문제였습니다.</li>
-    <li>meta description의 정확한 날짜는 날짜 관련 Query의 lexical relevance를 높였지만, 다중 Event 환경에서 정확한 날짜 선택을 보장하지 못했습니다.</li>
-    <li>날짜를 Event의 별도 속성으로 읽고 필수 조건으로 먼저 비교하면, 통제 후보군에서는 정확한 Event Resolution이 가능했습니다.</li>
-    <li>따라서 개선 방향은 “더 많은 문장을 추가”하는 것보다 <strong>상품·Event·필수 조건의 관계를 명확하게 만들고 Retrieval에서 먼저 검증</strong>하는 것입니다.</li>
-  </ul>
+        <span>01<br><strong>검색 누락</strong></span><b aria-hidden="true">→</b>
+        <span>02<br><strong>검색·읽기 분리</strong></span><b aria-hidden="true">→</b>
+        <span>03<br><strong>날짜-일정 연결 간극</strong></span><b aria-hidden="true">→</b>
+        <span>04<br><strong>통제 실험</strong></span>
+      </div>
+      <p>페이지 안에 정보가 있다고 해서, 일반 검색에서 그 출발 회차가 바로 튀어나오는 건 아니었습니다.</p>
+      <p>meta description에 출발일을 적어 두면 날짜 관련 검색어와의 글자 유사도는 높아졌지만, 출발일이 다른 여러 회차가 함께 있을 때 딱 맞는 날짜를 골라낸다고 장담할 수는 없었습니다.</p>
+      <p>반면 날짜를 회차별 별도 값으로 꺼내 두고 필수 조건으로 먼저 따져보니, 준비한 후보군 안에서는 원하는 출발 회차를 정확히 집어낼 수 있었습니다.</p>
+      <p><strong>그래서 해결책은 설명 문장을 더 늘리는 것보다, 상품·출발 회차·필수 조건의 관계를 분명히 하고 검색 단계에서 먼저 걸러내는 것에 있었습니다.</strong></p>
     </section>
   </main>
   <footer class="container">
+    <p class="eyebrow">TRAVEL GEO</p>
+    <h2>Departure dates</h2>
     <a href="/TravelGEO/discovery.html">문제 발견과 검색 결과 분석 보기</a><br>
     <a href="/TravelGEO/places.html">방문 장소와 상품의 관계 검증 보기</a><br>
     <a href="/TravelGEO/next-steps.html">검증 범위와 다음 실험 보기</a><br>

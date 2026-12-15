@@ -91,3 +91,12 @@ footer.container{border-top:1px solid var(--edge);padding-top:24px}
  .query-tests dt{margin:8px 0 4px}
  .query-tests dd+dt{margin-top:16px}
 }
+
+.departure #design .before-after{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.departure #design .ba-box{overflow-wrap:anywhere}
+.departure #findings .process-row{font-size:clamp(17px,1.6vw,22px)}
+.departure #findings .process-row span{color:var(--hint)}
+.departure #findings .process-row strong{display:inline-block;margin-top:8px;color:var(--paper)}
+.departure #findings p{margin:28px 0;max-width:none}
+.departure footer h2{font:500 clamp(46px,6vw,82px)/1.1 var(--book);letter-spacing:-.045em;margin:24px 0 42px}
+@media(max-width:760px){.departure #design .before-after{grid-template-columns:1fr}}
