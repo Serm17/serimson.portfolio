@@ -31,3 +31,17 @@ footer.container{border-top:1px solid var(--edge);padding-top:24px}
  .metric-table{font-size:14px}
  .cine .intro h1{font-size:11.5vw}
 }
+
+#overview .overview-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px);align-items:start;margin:36px 0}
+.overview-copy p{margin:0}
+.overview-copy p+p{margin-top:24px}
+.overview-result{font-size:clamp(20px,1.7vw,24px);line-height:1.55;letter-spacing:-.035em}
+.overview-layout figure{margin:0}
+.overview-layout a,.overview-layout img{display:block;width:100%}
+.overview-layout a{cursor:zoom-in}
+.overview-layout figcaption{margin-top:12px;color:#bcbcbc;font-size:15px}
+#overview .overview-question{color:var(--hint);font-size:clamp(21px,2.1vw,28px);font-weight:700;line-height:1.5;margin:0;max-width:none;letter-spacing:-.035em;text-wrap:balance}
+@media(max-width:850px){
+ #overview .overview-layout{grid-template-columns:1fr;margin:24px 0}
+ .overview-copy p+p{margin-top:18px}
+}
