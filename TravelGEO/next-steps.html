@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel GEO | 검증 범위와 다음 실험 — 손세림</title>
+  <meta name="description" content="로컬 실험에서 확인한 장소 식별 결과가 실제 AI 추천으로 이어지는지 확인하기 위해 원본 페이지를 활용한 후속 실험을 설계했습니다.">
+  <meta property="og:title" content="Travel GEO | 검증 범위와 다음 실험">
+  <meta property="og:description" content="로컬 실험에서 확인한 장소 식별 결과가 실제 AI 추천으로 이어지는지 확인하기 위해 원본 페이지를 활용한 후속 실험을 설계했습니다.">
+  <meta property="og:url" content="https://sonserim.me.kr/TravelGEO/next-steps.html">
+  <meta property="og:image" content="https://sonserim.me.kr/assets/og-image.png">
+  <link rel="canonical" href="https://sonserim.me.kr/TravelGEO/next-steps.html">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/serim.css">
+  <link rel="stylesheet" href="/assets/travel-geo.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://sonserim.me.kr/TravelGEO/next-steps.html#article",
+  "name": "검증 범위와 다음 실험",
+  "url": "https://sonserim.me.kr/TravelGEO/next-steps.html",
+  "headline": "검증 범위와 다음 실험",
+  "description": "로컬 실험에서 확인한 장소 식별 결과가 실제 AI 추천으로 이어지는지 확인하기 위해 원본 페이지를 활용한 후속 실험을 설계했습니다.",
+  "inLanguage": "ko-KR",
+  "author": {
+    "@type": "Person",
+    "name": "손세림"
+  },
+  "isPartOf": {
+    "@id": "https://sonserim.me.kr/project-01.html#project"
+  }
+}</script>
+  <script defer src="/assets/serim.js"></script>
+</head>
+<body class="cine">
+  <a class="skip" href="#main">본문 바로가기</a>
+  <header class="container"><a class="brand" href="/project-01.html" aria-label="Travel GEO 목차">TRAVEL GEO</a><p>프로젝트 포트폴리오 · 검증 범위와 다음 실험</p></header>
+  <main id="main" class="container">
+    <div class="intro">
+      <p class="eyebrow">Travel GEO</p>
+      <h1>Next steps</h1>
+      <p class="subtitle">실제 여행사 페이지에서도 같은 결과가 나올까?</p>
+    </div>
+    <nav aria-label="페이지 목차"><ol>
+      <li><a href="#limits">검증 범위와 한계</a></li>
+      <li><a href="#next">원본 페이지 구조를 유지한 후속 실험</a></li>
+      <li><a href="#references">GEO 정의와 측정 방법</a></li>
+    </ol></nav>
+    <section id="limits" class="detail-block" aria-labelledby="limits-title">
+      <h2 id="limits-title"><span>01 · LIMITATIONS</span>검증 범위와 한계</h2>
+      <ul class="plain-list">
+    <li>로컬 TF-IDF 실험은 Google 검색 알고리즘을 재현한 것이 아니라 원인 후보를 통제하기 위한 실험입니다.</li>
+    <li>V2의 100%는 작은 4개 Event 후보군과 직접 설계한 exact date Retrieval에서의 결과입니다.</li>
+    <li>구조화 데이터 자체가 Google/AI Search 노출을 올렸다고 일반화하지 않습니다.</li>
+    <li>장소 Baseline 0/20 역시 사용한 모델·검색 환경·실행 시점에 한정된 관찰값입니다.</li>
+    <li>1차 Place Schema 실험의 0/4 → 4/4는 구조화 관계 파서의 식별 결과이며, 실제 AI 추천 노출률을 의미하지 않습니다.</li>
+    <li>1차 V0/V1 본문은 원본보다 상품과 장소의 관계를 더 명확하게 적은 통제용 페이지이므로, 실제 원본 구조를 보존한 재실험이 필요합니다.</li>
+    <li>AI 추천 노출과 실제 클릭·예약 전환은 별도 지표로 검증해야 합니다.</li>
+  </ul>
+    </section>
+    <section id="next" class="detail-block" aria-labelledby="next-title">
+      <h2 id="next-title"><span>02 · NEXT EXPERIMENT</span>원본 페이지 구조를 유지한 후속 실험</h2>
+      <p>1차 V0/V1 페이지는 관계를 통제하기 위해 본문에 “JOP1193 일정에 포함된 관광지”라는 설명을 명확하게 적었습니다. 따라서 실제 노랑풍선 원본보다 <strong>상품 ↔ 장소 관계가 본문에서도 더 쉽게 읽히는 조건</strong>입니다.</p>
+  <p>다음 단계에서는 실제 JOP1193 페이지의 HTML 구조와 문구를 최대한 보존한 V0를 만들고, V1에는 <strong>Place 관계 JSON-LD만 추가</strong>합니다. 다른 요소를 바꾸지 않은 상태에서 동일한 P1~P4로 다시 비교합니다.</p>
+
+  <div class="process-row">
+    <span>01<br><strong>원본 구조 복제</strong></span><b>→</b>
+    <span>02<br><strong>V0 고정</strong></span><b>→</b>
+    <span>03<br><strong>V1 Schema만 추가</strong></span><b>→</b>
+    <span>04<br><strong>동일 Query 재검증</strong></span>
+  </div>
+
+  <p><strong>비교 지표:</strong> lexical relevance · 구조화 관계 식별 · JOP1193 Exposure Rate · 추천 순위 · 출처 인용 여부</p>
+  <p class="date-meta">Status · 장소 Baseline 0/20 완료 / 1차 Place Schema 통제 실험 완료 / 원본 구조 재실험 예정</p>
+    </section>
+    <section id="references" class="detail-block" aria-labelledby="references-title">
+      <h2 id="references-title"><span>03 · REFERENCES</span>GEO 정의와 측정 방법</h2>
+      <p><a class="inline-link" href="/good-geo.html">좋은 GEO란 무엇인가?</a> · <a class="inline-link" href="/geo-measurement.html">GEO 성과 측정 방법</a></p>
+    </section>
+  </main>
+  <footer class="container">
+    <a href="/TravelGEO/discovery.html">문제 발견과 검색 결과 분석 보기</a><br>
+    <a href="/TravelGEO/departure.html">출발일 식별 실험 보기</a><br>
+    <a href="/TravelGEO/places.html">방문 장소와 상품의 관계 검증 보기</a><br>
+    <a href="/project-01.html">← Travel GEO 목차로 돌아가기</a>
+  </footer>
+<script src="/assets/analytics-config.js"></script>
+<script src="/assets/analytics.js" defer></script>
+
+</body>
+</html>
+

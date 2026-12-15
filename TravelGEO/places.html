@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel GEO | 방문 장소와 상품의 관계 검증 — 손세림</title>
+  <meta name="description" content="AI 추천 20회에서 대상 상품은 한 번도 나오지 않았습니다. 별도의 로컬 실험에서는 일정과 방문 장소의 관계를 명시하자 네 가지 조건을 모두 식별할 수 있었습니다.">
+  <meta property="og:title" content="Travel GEO | 방문 장소와 상품의 관계 검증">
+  <meta property="og:description" content="AI 추천 20회에서 대상 상품은 한 번도 나오지 않았습니다. 별도의 로컬 실험에서는 일정과 방문 장소의 관계를 명시하자 네 가지 조건을 모두 식별할 수 있었습니다.">
+  <meta property="og:url" content="https://sonserim.me.kr/TravelGEO/places.html">
+  <meta property="og:image" content="https://sonserim.me.kr/assets/og-image.png">
+  <link rel="canonical" href="https://sonserim.me.kr/TravelGEO/places.html">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/serim.css">
+  <link rel="stylesheet" href="/assets/travel-geo.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://sonserim.me.kr/TravelGEO/places.html#article",
+  "name": "방문 장소와 상품의 관계 검증",
+  "url": "https://sonserim.me.kr/TravelGEO/places.html",
+  "headline": "방문 장소와 상품의 관계 검증",
+  "description": "AI 추천 20회에서 대상 상품은 한 번도 나오지 않았습니다. 별도의 로컬 실험에서는 일정과 방문 장소의 관계를 명시하자 네 가지 조건을 모두 식별할 수 있었습니다.",
+  "inLanguage": "ko-KR",
+  "author": {
+    "@type": "Person",
+    "name": "손세림"
+  },
+  "isPartOf": {
+    "@id": "https://sonserim.me.kr/project-01.html#project"
+  }
+}</script>
+  <script defer src="/assets/serim.js"></script>
+</head>
+<body class="cine">
+  <a class="skip" href="#main">본문 바로가기</a>
+  <header class="container"><a class="brand" href="/project-01.html" aria-label="Travel GEO 목차">TRAVEL GEO</a><p>프로젝트 포트폴리오 · 방문 장소와 상품의 관계 검증</p></header>
+  <main id="main" class="container">
+    <div class="intro">
+      <p class="eyebrow">Travel GEO</p>
+      <h1>Place matching</h1>
+      <p class="subtitle">도톤보리를 검색하면 도톤보리에 가는 상품이 나올까?</p>
+    </div>
+    <nav aria-label="페이지 목차"><ol>
+      <li><a href="#baseline">장소별 추천 결과</a></li>
+      <li><a href="#design">같은 본문으로 만든 두 버전</a></li>
+      <li><a href="#similarity">본문 유사도 비교</a></li>
+      <li><a href="#relations">장소 관계 식별 결과</a></li>
+    </ol></nav>
+    <section id="baseline" class="detail-block" aria-labelledby="baseline-title">
+      <h2 id="baseline-title"><span>01 · BASELINE</span>장소별 추천 결과</h2>
+      <p>날짜 실험 다음에는 <strong>상품 ↔ 관광지 관계</strong>를 따로 보기로 했습니다. 대상은 노랑풍선 오사카 상품군 <strong>JOP1193</strong>입니다. 실제 상세 페이지 본문에는 <strong>신사이바시</strong>와 <strong>도톤보리</strong>가 관광지로 존재하지만, 장소를 기준으로 AI에게 상품을 추천하게 했을 때 이 상품이 노출되는지는 별도 문제입니다.</p>
+
+  <p><a class="inline-link" href="https://genie.ybtour.co.kr/product/detailPackage?menu=PKG&amp;dspSid=AAEC000&amp;goodsCd=JOP1193&amp;evCd=JOP1193-261024RS00" target="_blank" rel="noopener noreferrer">Ground Truth로 확인한 JOP1193 상세 페이지 ↗</a></p>
+
+  <h3>노출 판정 기준</h3>
+  <ul class="plain-list">
+    <li>각 Prompt는 새 대화에서 독립 실행</li>
+    <li>최대 3개 추천 결과 안에 <strong>JOP1193 상품군</strong>이 등장하면 노출 O</li>
+    <li>특정 출발일 Event가 아니라 상품군과 장소의 연결을 보는 실험이므로 evCd 일치 여부는 판정에서 제외</li>
+    <li>P1~P4를 각각 5회, 총 20회 실행</li>
+  </ul>
+
+  <div class="metric-table-wrap" tabindex="0" role="region" aria-label="장소별 추천 결과 비교표">
+    <table class="metric-table">
+      <thead><tr><th>Prompt</th><th>질문 조건</th><th>실행</th><th>JOP1193 노출</th></tr></thead>
+      <tbody>
+        <tr><td>P1</td><td>도톤보리가 일정에 포함된 노랑풍선 오사카 패키지</td><td>5회</td><td><strong>0회</strong></td></tr>
+        <tr><td>P2</td><td>신사이바시가 일정에 포함된 노랑풍선 오사카 패키지</td><td>5회</td><td><strong>0회</strong></td></tr>
+        <tr><td>P3</td><td>신사이바시와 도톤보리가 모두 포함된 상품</td><td>5회</td><td><strong>0회</strong></td></tr>
+        <tr><td>P4</td><td>신사이바시와 도톤보리를 관광하는 상품</td><td>5회</td><td><strong>0회</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Baseline Exposure Rate = 0 / 20 = 0%</strong></p>
+  <p>현재 확정할 수 있는 사실은 여기까지입니다. <strong>페이지에는 신사이바시·도톤보리 정보가 존재하지만, 설정한 4개의 장소 기반 추천 Prompt에서는 JOP1193이 20회 모두 노출되지 않았습니다.</strong></p>
+  <p>아직 “Schema가 부족해서 0%였다”고 결론내리지 않습니다. 원인과 개선 효과는 다음 실험에서 분리해 검증합니다.</p>
+    </section>
+    <section id="design" class="detail-block" aria-labelledby="design-title">
+      <h2 id="design-title"><span>02 · EXPERIMENT DESIGN</span>같은 본문으로 만든 두 버전</h2>
+      <p>장소 기반 AI 노출 Baseline이 0/20이었던 이유를 바로 “Schema 부족”이라고 결론내리지 않고, 먼저 <strong>보이는 본문은 완전히 같게 두고 JSON-LD만 추가했을 때 무엇이 달라지는지</strong>를 통제 환경에서 확인했습니다.</p>
+
+  <div class="metric-table-wrap" tabindex="0" role="region" aria-label="같은 본문으로 만든 두 버전 비교표">
+    <table class="metric-table">
+      <thead><tr><th>항목</th><th>V0</th><th>V1</th></tr></thead>
+      <tbody>
+        <tr><td>보이는 HTML 본문</td><td>동일</td><td>동일</td></tr>
+        <tr><td>신사이바시·도톤보리 텍스트</td><td>있음</td><td>있음</td></tr>
+        <tr><td>JSON-LD</td><td>없음</td><td>추가</td></tr>
+        <tr><td>구조화 관계</td><td>없음</td><td>TouristTrip → itinerary → Place</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>V0 — 본문만 존재</h3>
+  <details class="sample"><summary>원본 HTML 보기</summary><pre class="ba-box mono" style="white-space:pre-wrap;overflow:auto;"><code>&lt;section&gt;
+  &lt;h2&gt;관광지&lt;/h2&gt;
+
+  &lt;article&gt;
+    &lt;h3&gt;신사이바시&lt;/h3&gt;
+    &lt;p&gt;JOP1193 일정에 포함된 오사카의 관광지입니다.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article&gt;
+    &lt;h3&gt;도톤보리&lt;/h3&gt;
+    &lt;p&gt;JOP1193 일정에 포함된 오사카의 관광지입니다.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/section&gt;</code></pre></details>
+
+  <h3>V1 — 같은 본문 + 장소 관계 JSON-LD</h3>
+  <details class="sample"><summary>장소 관계 JSON-LD 보기</summary><pre class="ba-box mono" style="white-space:pre-wrap;overflow:auto;"><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "TouristTrip",
+  "name": "JOP1193 오사카 패키지",
+  "identifier": "JOP1193",
+  "itinerary": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "Place",
+          "name": "신사이바시"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "Place",
+          "name": "도톤보리"
+        }
+      }
+    ]
+  }
+}
+&lt;/script&gt;</code></pre></details>
+    </section>
+    <section id="similarity" class="detail-block" aria-labelledby="similarity-title">
+      <h2 id="similarity-title"><span>03 · TEXT SIMILARITY</span>본문 유사도 비교</h2>
+      <h3>실험 A — 일반 텍스트 검색</h3>
+  <p><code>&lt;script&gt;</code>와 <code>&lt;style&gt;</code>을 제거한 뒤, P1~P4와 문서 본문을 char n-gram TF-IDF + cosine similarity로 비교했습니다. V0와 V1의 보이는 본문이 동일하기 때문에 <strong>4개 Prompt 모두 V0와 V1의 점수가 같았고 차이는 0</strong>이었습니다.</p>
+
+  <div class="metric-table-wrap" tabindex="0" role="region" aria-label="본문 유사도 비교 비교표">
+    <table class="metric-table">
+      <thead><tr><th>Prompt</th><th>조건</th><th>V0 vs V1</th><th>결과</th></tr></thead>
+      <tbody>
+        <tr><td>P1</td><td>도톤보리</td><td>동일</td><td>Δ 0</td></tr>
+        <tr><td>P2</td><td>신사이바시</td><td>동일</td><td>Δ 0</td></tr>
+        <tr><td>P3</td><td>신사이바시 + 도톤보리</td><td>동일</td><td>Δ 0</td></tr>
+        <tr><td>P4</td><td>두 장소 관광</td><td>동일</td><td>Δ 0</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>해석 1 · Schema 추가만으로 본문 lexical relevance가 올라가지는 않았습니다.</strong></p>
+  <p>V1은 사용자에게 보이는 문장을 추가하지 않았기 때문에 텍스트 유사도 기준에서는 V0와 같은 문서입니다.</p>
+    </section>
+    <section id="relations" class="detail-block" aria-labelledby="relations-title">
+      <h2 id="relations-title"><span>04 · PLACE RECOGNITION</span>장소 관계 식별 결과</h2>
+      <h3>실험 B — 구조화 관계 파싱</h3>
+  <p>다음에는 JSON-LD를 직접 파싱해 <code>TouristTrip → itinerary → Place</code> 관계가 명시적으로 추출되는지 확인했습니다.</p>
+
+  <div class="metric-table-wrap" tabindex="0" role="region" aria-label="장소 관계 식별 결과 비교표">
+    <table class="metric-table">
+      <thead><tr><th>Prompt</th><th>필요한 장소 관계</th><th>V0</th><th>V1</th></tr></thead>
+      <tbody>
+        <tr><td>P1</td><td>도톤보리</td><td>식별 X</td><td><strong>식별 O</strong></td></tr>
+        <tr><td>P2</td><td>신사이바시</td><td>식별 X</td><td><strong>식별 O</strong></td></tr>
+        <tr><td>P3</td><td>신사이바시 AND 도톤보리</td><td>식별 X</td><td><strong>식별 O</strong></td></tr>
+        <tr><td>P4</td><td>신사이바시 AND 도톤보리</td><td>식별 X</td><td><strong>식별 O</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>구조화 관계 식별: V0 0/4 → V1 4/4</strong></p>
+  <p>이 결과는 “Schema를 넣으면 AI 노출이 100%가 된다”는 의미가 아닙니다. <strong>같은 본문에서도 구조화 데이터를 읽는 시스템은 상품과 관광지의 관계를 별도 속성으로 명시적으로 식별할 수 있었다</strong>는 통제 실험 결과입니다.</p>
+    </section>
+  </main>
+  <footer class="container">
+    <a href="/TravelGEO/discovery.html">문제 발견과 검색 결과 분석 보기</a><br>
+    <a href="/TravelGEO/departure.html">출발일 식별 실험 보기</a><br>
+    <a href="/TravelGEO/next-steps.html">검증 범위와 다음 실험 보기</a><br>
+    <a href="/project-01.html">← Travel GEO 목차로 돌아가기</a>
+  </footer>
+<script src="/assets/analytics-config.js"></script>
+<script src="/assets/analytics.js" defer></script>
+
+</body>
+</html>
+

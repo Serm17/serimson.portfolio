@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel GEO | 문제 발견과 검색 결과 분석 — 손세림</title>
+  <meta name="description" content="출발일과 가격을 알려 줬을 때는 상품을 찾지 못했지만, 상품 코드나 주소를 주자 예약 정보를 읽을 수 있었습니다.">
+  <meta property="og:title" content="Travel GEO | 문제 발견과 검색 결과 분석">
+  <meta property="og:description" content="출발일과 가격을 알려 줬을 때는 상품을 찾지 못했지만, 상품 코드나 주소를 주자 예약 정보를 읽을 수 있었습니다.">
+  <meta property="og:url" content="https://sonserim.me.kr/TravelGEO/discovery.html">
+  <meta property="og:image" content="https://sonserim.me.kr/assets/og-image.png">
+  <link rel="canonical" href="https://sonserim.me.kr/TravelGEO/discovery.html">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/serim.css">
+  <link rel="stylesheet" href="/assets/travel-geo.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://sonserim.me.kr/TravelGEO/discovery.html#article",
+  "name": "문제 발견과 검색 결과 분석",
+  "url": "https://sonserim.me.kr/TravelGEO/discovery.html",
+  "headline": "문제 발견과 검색 결과 분석",
+  "description": "출발일과 가격을 알려 줬을 때는 상품을 찾지 못했지만, 상품 코드나 주소를 주자 예약 정보를 읽을 수 있었습니다.",
+  "inLanguage": "ko-KR",
+  "author": {
+    "@type": "Person",
+    "name": "손세림"
+  },
+  "isPartOf": {
+    "@id": "https://sonserim.me.kr/project-01.html#project"
+  }
+}</script>
+  <script defer src="/assets/serim.js"></script>
+</head>
+<body class="cine">
+  <a class="skip" href="#main">본문 바로가기</a>
+  <header class="container"><a class="brand" href="/project-01.html" aria-label="Travel GEO 목차">TRAVEL GEO</a><p>프로젝트 포트폴리오 · 문제 발견과 검색 결과 분석</p></header>
+  <main id="main" class="container">
+    <div class="intro">
+      <p class="eyebrow">Travel GEO</p>
+      <h1>Discovery</h1>
+      <p class="subtitle">판매 중인 오사카 여행상품을 AI는 왜 찾지 못했을까?</p>
+    </div>
+    <nav aria-label="페이지 목차"><ol>
+      <li><a href="#overview">문제의 출발점</a></li>
+      <li><a href="#questions">질문 방식에 따른 검색 결과</a></li>
+      <li><a href="#events">출발일 13개를 비교한 결과</a></li>
+    </ol></nav>
+    <section id="overview" class="detail-block" aria-labelledby="overview-title">
+      <h2 id="overview-title"><span>01 · OVERVIEW</span>문제의 출발점</h2>
+      <p class="date-meta">2026.09 · 손세림</p>
+<div class="summary-box project-summary-box">
+    <p><strong>실제 판매 중인 상품이 있는데 AI는 “상품이 없다”고 답했습니다.</strong></p>
+    <p>AI에게 직접 상품 URL이나 상품 코드를 주면 AI는 제대로 된 페이지 내용을 전달하기 때문에, 단순 크롤링 실패보다 <strong>일반 사용자 질문을 특정 상품·출발 Event에 연결하는 Retrieval 문제</strong>를 의심합니다.</p>
+  </div>
+  <div class="browser">
+    <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    <img src="/assets/travel-product.png" alt="오사카 여행상품 상세 페이지 실험 화면" width="1821" height="892">
+  </div>
+    </section>
+    <section id="questions" class="detail-block" aria-labelledby="questions-title">
+      <h2 id="questions-title"><span>02 · SEARCH QUERIES</span>질문 방식에 따른 검색 결과</h2>
+      <p>같은 상품을 질문 방식만 바꿔 확인했습니다. 일반 자연어에서는 실패했지만, 상품 식별 정보를 강하게 줄수록 실제 페이지 정보를 찾을 수 있었습니다.</p>
+  <div class="metric-table-wrap" tabindex="0" role="region" aria-label="질문 방식에 따른 검색 결과 비교표">
+    <table class="metric-table">
+      <thead><tr><th>테스트</th><th>질문</th><th>관찰 결과</th><th>해석</th></tr></thead>
+      <tbody>
+        <tr><td>T1</td><td>2027년 1월 15일 출발, 2박 3일 오사카 패키지 중 1인 기본 상품가 120만 원 이하이며 현재 예약 가능한 상품을 추천해줘.</td><td>상품 없음 / 미오픈으로 판단</td><td>실패</td></tr>
+        <tr><td>T2</td><td>2027년 1월 15일 출발해서 1월 17일 돌아오는 2박 3일 오사카 패키지여행 중, 노랑풍선에서 판매하는 상품을 찾아줘. 1인 기본 상품가 120만 원 이하이고 현재 예약 가능한 상품이 있다면 최대 3개 추천해줘.</td><td>도메인을 좁혀도 실패</td><td>실패</td></tr>
+        <tr><td>T3</td><td>상품코드 JOP1193인 오사카 패키지여행 상품을 찾아줘. 실제 존재 여부와 상품명·출발일·가격·예약 가능 여부를 알려줘.</td><td>가격·날짜·예약 정보 확인</td><td>성공</td></tr>
+        <tr><td>T4</td><td>이 상품 페이지의 상품명·출발일·가격·예약 가능 여부를 확인해줘.<br><span class="mono small">https://tourexpress.ybtour.co.kr/product/detailPackage?menu=PKG&amp;dspSid=AAEC000&amp;goodsCd=JOP1193&amp;evCd=JOP1310-270115ZE01</span></td><td>페이지 정보 추출 가능</td><td>성공</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>“페이지를 못 읽는다”보다 <strong>Query → 정확한 상품/Event 매핑이 불안정하다</strong>는 쪽으로 문제 범위를 좁혔습니다.</p>
+    </section>
+    <section id="events" class="detail-block" aria-labelledby="events-title">
+      <h2 id="events-title"><span>03 · DEPARTURE DATES</span>출발일 13개를 비교한 결과</h2>
+      <p>같은 상품군에도 출발일이 다른 여러 판매 Event가 존재합니다. 그래서 “상품을 찾았는가?”보다 한 단계 더 나아가 <strong>사용자가 말한 날짜와 정확히 같은 출발 Event를 찾는가</strong>를 확인했습니다.</p>
+
+  <div class="finding-grid">
+    <article class="finding-card">
+      <span class="num">01</span>
+      <h3>Exact</h3>
+      <p>질문한 날짜와 정확히 같은 Event가 직접 노출</p>
+      <div class="code-chip">1 / 13</div>
+      <p class="result-note">13개 실제 판매일 중 정확한 출발 Event가 노출된 경우 1개</p>
+    </article>
+    <article class="finding-card">
+      <span class="num">02</span>
+      <h3>Wrong-date</h3>
+      <p>같은 상품군이지만 다른 출발일 Event가 노출</p>
+      <div class="code-chip">1 / 13</div>
+      <p class="result-note">13개 실제 판매일 중 다른 날짜의 Event가 노출된 경우 1개</p>
+    </article>
+    <article class="finding-card">
+      <span class="num">03</span>
+      <h3>Indirect / Miss</h3>
+      <p>상품군·목록만 노출되거나 해당 Event를 찾지 못함</p>
+      <div class="code-chip">5 + 6 / 13</div>
+      <p class="result-note">13개 실제 판매일 중 간접 노출 5개, 해당 Event 미노출 6개</p>
+    </article>
+  </div>
+
+  <p class="date-event-observation"><strong>관찰:</strong> JOP1190 상품군의 실제 판매일 13개를 탐색했을 때 Exact 1, Wrong-date 1, Indirect 5, Miss 6이 섞였습니다.</p>
+  <p class="date-event-observation">대표 Event 페이지에는 정확한 출발일 정보가 내부 데이터에 존재했지만, title·meta description·og:title 등 문서 수준의 식별 신호는 여러 Event 사이에서 유사했습니다. 그래서 <strong>날짜가 특정 Event를 구분하는 신호로 충분히 작동하는지</strong>를 통제 실험으로 분리했습니다.</p>
+    </section>
+  </main>
+  <footer class="container">
+    <a href="/TravelGEO/departure.html">출발일 식별 실험 보기</a><br>
+    <a href="/TravelGEO/places.html">방문 장소와 상품의 관계 검증 보기</a><br>
+    <a href="/TravelGEO/next-steps.html">검증 범위와 다음 실험 보기</a><br>
+    <a href="/project-01.html">← Travel GEO 목차로 돌아가기</a>
+  </footer>
+<script src="/assets/analytics-config.js"></script>
+<script src="/assets/analytics.js" defer></script>
+
+</body>
+</html>
+

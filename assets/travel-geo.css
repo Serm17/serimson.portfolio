@@ -1,0 +1,33 @@
+header.container{gap:24px;border-bottom:1px solid var(--edge)}
+header .brand{white-space:nowrap}
+header p{color:#bcbcbc;font-size:14px}
+.eyebrow{display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:"";width:4px;height:20px;background:var(--hint)}
+nav ol{display:flex;flex-wrap:wrap;gap:0 32px;list-style:none;margin:0;padding:0;font-size:16px;color:#bcbcbc}
+nav a{display:block;padding:16px 0;border-bottom:3px solid transparent}
+nav a:is(:hover,:focus-visible){border-bottom-color:var(--hint)}
+section{scroll-margin-top:24px}
+.cine h2 span{display:block;font-size:14px;letter-spacing:.08em;margin-bottom:10px;text-decoration:none}
+.detail-block p{max-width:900px}
+.detail-block strong{color:var(--paper)}
+.plain-list{padding-left:1.25em}
+.plain-list li+li{margin-top:12px}
+.metric-table-wrap{margin:28px 0}
+.cine .metric-table{display:table;max-width:none;overflow:visible}
+.metric-table th{background:#202023;color:var(--hint);border-bottom:2px solid var(--hint)}
+.metric-table td{vertical-align:top}
+.metric-table td:first-child{white-space:nowrap}
+.finding-card .result-note{padding:0;border:0}
+.finding-card .code-chip{color:var(--hint);font-size:24px}
+.browser{margin-top:24px}
+.sample{margin:20px 0;border-block:1px solid var(--edge)}
+.sample summary{font-size:17px;padding:14px 0;margin:0}
+footer.container{border-top:1px solid var(--edge);padding-top:24px}
+.cine footer a:last-child{margin-top:36px;color:var(--paper)}
+@media(max-width:760px){
+ nav ol{gap:0 16px;font-size:14px}
+ nav a{padding:10px 0}
+ .metric-table td,.metric-table th{padding:12px}
+ .metric-table{font-size:14px}
+ .cine .intro h1{font-size:11.5vw}
+}
