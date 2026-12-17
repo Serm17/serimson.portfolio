@@ -39,7 +39,7 @@
     <div class="intro">
       <p class="eyebrow">Travel GEO</p>
       <h1>Place matching</h1>
-      <p class="subtitle">도톤보리를 검색하면 도톤보리에 가는 상품이 나올까?</p>
+      <p class="subtitle">GPT에 도톤보리를 검색하면 도톤보리에 가는 상품이 나올까?</p>
     </div>
     <nav aria-label="페이지 목차"><ol>
       <li><a href="#baseline">장소별 추천 결과</a></li>
@@ -49,21 +49,21 @@
     </ol></nav>
     <section id="baseline" class="detail-block" aria-labelledby="baseline-title">
       <h2 id="baseline-title"><span>01 · BASELINE</span>장소별 추천 결과</h2>
-      <p>날짜 실험 다음에는 <strong>상품 ↔ 관광지 관계</strong>를 따로 보기로 했습니다. 대상은 노랑풍선 오사카 상품군 <strong>JOP1193</strong>입니다. 실제 상세 페이지 본문에는 <strong>신사이바시</strong>와 <strong>도톤보리</strong>가 관광지로 존재하지만, 장소를 기준으로 AI에게 상품을 추천하게 했을 때 이 상품이 노출되는지는 별도 문제입니다.</p>
+      <p>날짜 실험 다음에는 <strong>상품 ↔ 관광지 관계</strong>를 따로 보기로 했습니다. 대상은 노랑풍선 오사카 상품군입니다. 실제 상세 페이지 본문에는 <strong>신사이바시</strong>와 <strong>도톤보리</strong>가 관광지로 존재하지만, 장소를 기준으로 AI에게 상품을 추천하게 했을 때 이 상품이 노출되는지는 별도 문제입니다.</p>
 
-  <p><a class="inline-link" href="https://genie.ybtour.co.kr/product/detailPackage?menu=PKG&amp;dspSid=AAEC000&amp;goodsCd=JOP1193&amp;evCd=JOP1193-261024RS00" target="_blank" rel="noopener noreferrer">Ground Truth로 확인한 JOP1193 상세 페이지 ↗</a></p>
+  <p><a class="inline-link" href="https://genie.ybtour.co.kr/product/detailPackage?menu=PKG&amp;dspSid=AAEC000&amp;goodsCd=JOP1193&amp;evCd=JOP1193-261024RS00" target="_blank" rel="noopener noreferrer">Ground Truth로 확인한 여행상품 상세 페이지 ↗</a></p>
 
   <h3>노출 판정 기준</h3>
   <ul class="plain-list">
     <li>각 Prompt는 새 대화에서 독립 실행</li>
-    <li>최대 3개 추천 결과 안에 <strong>JOP1193 상품군</strong>이 등장하면 노출 O</li>
-    <li>특정 출발일 Event가 아니라 상품군과 장소의 연결을 보는 실험이므로 evCd 일치 여부는 판정에서 제외</li>
+    <li>추천 결과는 최대 3개까지 확인했습니다.</li>
+    <li>여행 상품과 관광지의 연결을 확인하는 실험이므로 <strong>출발일과 관계없이 대상 상품과 상품 코드가 같으면 노출로 판정했습니다.</strong> 출발 회차를 구분하는 행사 코드(Event Code)는 비교하지 않았습니다.</li>
     <li>P1~P4를 각각 5회, 총 20회 실행</li>
   </ul>
 
   <div class="metric-table-wrap" tabindex="0" role="region" aria-label="장소별 추천 결과 비교표">
     <table class="metric-table">
-      <thead><tr><th>Prompt</th><th>질문 조건</th><th>실행</th><th>JOP1193 노출</th></tr></thead>
+      <thead><tr><th>Prompt</th><th>질문 조건</th><th>실행</th><th>대상 상품 노출</th></tr></thead>
       <tbody>
         <tr><td>P1</td><td>도톤보리가 일정에 포함된 노랑풍선 오사카 패키지</td><td>5회</td><td><strong>0회</strong></td></tr>
         <tr><td>P2</td><td>신사이바시가 일정에 포함된 노랑풍선 오사카 패키지</td><td>5회</td><td><strong>0회</strong></td></tr>
@@ -74,8 +74,8 @@
   </div>
 
   <p><strong>Baseline Exposure Rate = 0 / 20 = 0%</strong></p>
-  <p>현재 확정할 수 있는 사실은 여기까지입니다. <strong>페이지에는 신사이바시·도톤보리 정보가 존재하지만, 설정한 4개의 장소 기반 추천 Prompt에서는 JOP1193이 20회 모두 노출되지 않았습니다.</strong></p>
-  <p>아직 “Schema가 부족해서 0%였다”고 결론내리지 않습니다. 원인과 개선 효과는 다음 실험에서 분리해 검증합니다.</p>
+  <p><strong>페이지에는 신사이바시·도톤보리 정보가 존재하지만, 설정한 4개의 장소 기반 추천 Prompt에서는 대상 상품이 20회 모두 노출되지 않았습니다.</strong></p>
+  <p>처음에는 “Schema가 부족해서 0%였다”고 생각했으나, 이 결과만으로 원인을 단정할 수는 없습니다. 원인과 개선 효과는 다음 실험에서 분리해 검증합니다.</p>
     </section>
     <section id="design" class="detail-block" aria-labelledby="design-title">
       <h2 id="design-title"><span>02 · EXPERIMENT DESIGN</span>같은 본문으로 만든 두 버전</h2>
@@ -113,7 +113,7 @@
 {
   "@context": "https://schema.org",
   "@type": "TouristTrip",
-  "name": "JOP1193 오사카 패키지",
+  "name": "(대상상품) 오사카 패키지",
   "identifier": "JOP1193",
   "itinerary": {
     "@type": "ItemList",
