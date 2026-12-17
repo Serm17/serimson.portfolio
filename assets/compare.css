@@ -1,0 +1,29 @@
+.renew #compare{grid-template-columns:minmax(0,1fr)}
+#compare .pair>div{min-width:0;padding:clamp(16px,2vw,30px)}
+.snapshot{position:relative;margin-top:18px;aspect-ratio:8/5;overflow:hidden;outline:1px solid #ffffff44}
+#compare iframe{display:block;border:0;position:absolute;inset:0;width:1440px;height:900px;transform-origin:0 0;pointer-events:none}
+.snapshot button{position:absolute;inset:0;display:flex;justify-content:flex-end;align-items:flex-end;padding:12px 16px;color:white;background:linear-gradient(transparent 74%,#000c);font-size:14px;font-weight:bold;cursor:zoom-in}
+.snapshot button:focus-visible{outline:3px solid #ffdb61;outline-offset:-4px}
+#compare .rationale{max-width:none}
+#compare table{border-collapse:collapse;width:100%;margin-top:22px;text-align:left;font-size:16px;line-height:1.65}
+#compare :is(th,td){padding:15px;border:1px solid var(--edge)}
+#compare thead{background:#263fb4}
+#compare tbody{background:var(--panel)}
+#compare tbody th{color:var(--hint);width:18%}
+#compare td:first-of-type{width:31%}
+#compare dialog{inset:0;border:0;padding:0;background:var(--ink);color:white;width:100%;height:100%;max-width:none;max-height:none;margin:0}
+html:has(#compare dialog[open]){overflow:hidden}
+.viewer{height:100%;display:flex;flex-direction:column}
+.viewer header{display:flex;align-items:center;gap:8px;padding:10px 3%;font-size:16px;border-bottom:1px solid var(--edge)}
+.viewer strong{margin-right:auto}
+.viewer button{background:#292a31;padding:8px 12px;font-size:14px}
+.viewer #dismiss{background:var(--blue)}
+.scrollview{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0}
+.scrollview>div{position:relative;margin:auto;overflow:hidden}
+@media(max-width:760px){
+ #compare table{font-size:14px;table-layout:fixed}
+ #compare :is(th,td){padding:10px 6px;overflow-wrap:anywhere}
+ #compare thead th:first-child{width:22%}
+ #compare thead th:nth-child(2){width:32%}
+ .viewer header{font-size:14px}
+}

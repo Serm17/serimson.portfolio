@@ -78,6 +78,8 @@
 <link rel="stylesheet" href="/assets/serim.css">
 <script defer src="/assets/serim.js"></script>
 <link rel="stylesheet" href="/assets/renewal.css?v=1">
+<link rel="stylesheet" href="/assets/compare.css">
+<script src="/assets/compare.js" defer></script>
 </head>
 <body class="renew">
 <a href="#main" class="skip">본문 바로가기</a>
@@ -100,25 +102,28 @@
       <li><b>병행</b><div><strong>AI 검색을 위한 정보 정리</strong><br>화면과 검색용 설명에 작성자, 역할, 개편 대상을 일관되게 적었습니다.</div></li>
       <li><b>후속 작업</b><div><strong>CineVerse 체험 환경</strong><br>서비스 점검이 필요해 우선 대화 흐름과 구현 자료를 연결했습니다.</div></li>
       <li><b>보류</b><div><strong>신규 프로젝트 추가와 디자인 전면 개편</strong><br>새 작업을 만드는 데 시간이 들고, 스타일만 바꾸면 두 사례의 주제가 겹치는 문제는 남습니다.</div></li>
-    </ul><a href="#compare">실제로 바꾼 문구 보기 ↓</a></div>
+    </ul><a href="#compare">개편 전후 화면 비교하기 ↓</a></div>
   </section>
   <section id="compare">
     <div><small>02　/　BEFORE &amp; AFTER</small><h2>목록에서 무엇이 달라졌을까?</h2></div>
     <div class="pair">
-      <div><h3>기존 목록</h3><ol>
-        <li>Travel GEO<span>여행상품은 왜 AI 추천에서 빠질까?</span></li>
-        <li>Can AI Find Me?<span>AI는 내 포트폴리오를 찾아낼까?</span></li>
-        <li>CineVerse<span>대화로 보고 싶은 영화를 고를 수 있을까?</span></li>
-      </ol></div>
-      <div><h3>개편 목록</h3><ol>
-        <li><a href="/project-03.html">CineVerse ↗</a><span>대화로 보고 싶은 영화 한 편을 고르는 과정</span></li>
-        <li>Portfolio Renewal<span>기획 경험이 보이도록 포트폴리오를 다시 설계하다</span></li>
-        <li><a href="/project-01.html">Travel GEO ↗</a><span>AI는 여행 상품의 출발일과 방문지를 구분할까?</span></li>
-      </ol></div>
+      <div><h3>기존 목록</h3>
+        <div class="snapshot"><iframe src="/assets/renewal-old.html" sandbox="allow-same-origin" tabindex="-1" aria-hidden="true" title="기존 목록 미리보기"></iframe>
+        <button type="button" aria-haspopup="dialog" aria-label="기존 목록 전체 화면 보기" aria-description="여행 상품 검색 실험과 AI 검색 노출 실험을 먼저 배치했습니다.">전체 화면 보기 ↗</button></div>
+      </div>
+      <div><h3>개편 목록</h3>
+        <div class="snapshot"><iframe src="/assets/renewal-now.html" sandbox="allow-same-origin" tabindex="-1" aria-hidden="true" title="개편 목록 미리보기"></iframe>
+        <button type="button" aria-haspopup="dialog" aria-label="개편 목록 전체 화면 보기" aria-description="영화 추천 체험을 첫 번째로 옮기고, 각 프로젝트를 질문으로 소개합니다.">전체 화면 보기 ↗</button></div>
+      </div>
     </div>
-    <div class="rationale"><h3>영화 추천을 첫 번째에 둔 이유</h3>
-    <p>사용자가 영화 한 편을 고르는 익숙한 상황에서 출발하면, 첫 추천을 언제 보여 줄지 고민한 이유를 설명하기 쉽습니다. 이어서 이 사이트의 구조를 설계한 과정과 여행 상품 데이터를 검증한 실험을 배치했습니다.</p>
-    <details><summary>AI가 제안한 문구와 제가 정한 방향</summary><p>AI 초안은 “AI가 읽고 채용담당자가 검증하는 포트폴리오”였습니다. 저는 이 페이지에서 보여 줄 핵심을 웹 기획 과정으로 정했습니다. 그래서 제목에는 개편 대상을 밝히고 검색 기록은 아래로 옮겼습니다. 문구 후보와 마크업 작성에는 AI를 활용했습니다.</p></details></div>
+    <div class="rationale"><h3>개편 이유</h3>
+      <p>기존 포트폴리오에서는 처음 방문한 사람이 제가 어떤 문제를 발견하고 어떤 기준으로 기획 결정을 내렸는지 파악하려면 여러 페이지를 직접 탐색해야 했습니다.</p>
+      <p>짧은 시간 안에 프로젝트의 핵심 내용과 서비스 기획자로서의 역량을 파악할 수 있도록 정보 구조와 화면 흐름을 개편했습니다.</p>
+      <details><summary>주요 개선점</summary>
+        <table aria-label="포트폴리오 개편 전후 주요 개선점"><thead><tr><th scope="col">구분</th><th scope="col">개편 전</th><th scope="col">개편 후</th></tr></thead><tbody><tr><th scope="row">첫 화면</th><td>자기소개 중심</td><td>자기소개와 프로젝트 탐색 기능 통합</td></tr><tr><th scope="row">프로젝트 순서</th><td>AI 검색 실험 중심</td><td>사용자가 공감하기 쉬운 서비스 기획 경험부터 배치</td></tr><tr><th scope="row">프로젝트 소개</th><td>프로젝트명과 기술 중심</td><td>사용자의 문제 상황을 질문 형태로 제시</td></tr><tr><th scope="row">상세 페이지</th><td>구현 과정과 결과 중심</td><td>문제 발견 → 가설 → 기획 결정 → 검증 과정으로 구성</td></tr><tr><th scope="row">사용자 경험</th><td>설명을 읽으며 프로젝트 이해</td><td>직접 선택하고 체험하며 기획 의도 이해</td></tr><tr><th scope="row">정보 접근성</th><td>상세 페이지를 통해 내용 확인</td><td>핵심 요약과 세부 근거를 구분하여 제공</td></tr></tbody></table>
+      </details>
+    </div>
+    <dialog aria-labelledby="snapshot-title"><div class="viewer"><header><strong id="snapshot-title"></strong><button type="button" id="zoom">원본 크기</button><button type="button" id="dismiss" autofocus>닫기 ×</button></header><div class="scrollview" tabindex="0"><div></div></div></div></dialog>
   </section>
   <section id="validation">
     <div><small>03　/　VALIDATION</small><h2>기획 의도가 전달됐을까?</h2></div>
