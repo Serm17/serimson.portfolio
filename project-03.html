@@ -22,14 +22,16 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "@id": "https://sonserim.me.kr/project-03.html#project", "url": "https://sonserim.me.kr/project-03.html", "name": "CineVerse | 대화로 보고 싶은 영화 한 편을 고르는 과정 — 손세림", "description": "손세림이 프론트엔드 구현과 캐릭터 대화 설정에 참여한 팀 프로젝트입니다. 첫 추천을 빠르게 제시하고 후속 대화로 영화 후보를 좁히는 과정을 소개합니다.", "contributor": {"@type": "Person", "name": "손세림", "@id": "https://sonserim.me.kr/#person"}}</script>
 <link rel="stylesheet" href="/assets/buddy.css">
 <script defer src="/assets/buddy.js"></script>
+<link rel="stylesheet" href="/assets/review-tagging.css">
 </head>
 <body class="contents">
 <section id="try" aria-label="CineVerse 영화 추천 채팅">
- <header><strong>CineVerse</strong> 영화 추천 채팅 <a href="/#projects">프로젝트 목록</a></header>
+ <header><strong>CineVerse</strong> <span class="chat-title">영화 추천 채팅</span><a class="review-mobile" href="/project-05.html" aria-label="연결 프로젝트 AI 업무 자동화">AI 업무 자동화 ↗</a> <a href="/#projects">프로젝트 목록</a></header>
  <aside>
   <div>대화 상대 <button id="info" aria-label="대화 상대 안내" aria-expanded="false" aria-controls="guide">＋</button></div>
   <button class="buddy" id="partner"><b>C</b><span>CineBuddy<small>영화 안내자</small></span></button>
   <p id="guide" hidden>이번 체험에서는 시네버디가 여섯 편 중에서 기분과 장르에 맞는 영화를 골라 드려요.</p>
+  <a class="review-related" href="/project-05.html"><small>연결 프로젝트</small><strong>AI 업무 자동화 ↗</strong>리뷰 감정 태깅</a>
  </aside>
  <div class="room">
   <div class="buddy"><b>C</b><span>CineBuddy<small>영화 안내자</small></span><button id="reset">대화 초기화</button></div>
@@ -67,5 +69,6 @@
       <a href="CineVerse/behavior-experiments.html"><span class="number">04</span><span class="label">행동 지표와<br>다음 실험</span></a>
     </div>
   </nav>
+  <a class="review-related" href="/project-05.html"><small>연결 프로젝트　/　AI 업무 자동화</small><strong>관객 리뷰 기반 감정 태깅 자동화 ↗</strong></a>
   <a class="back-link" href="/#projects">← 프로젝트 목록으로 돌아가기</a>
 </main></body></html>

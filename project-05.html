@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Tagging | CineVerse 관객 리뷰 감정 태깅 자동화 — 손세림</title>
+<meta name="description" content="CineVerse에 새 영화를 등록할 때 관객 리뷰에서 감정 태그를 추출하고 검수하는 AI 업무 자동화 기획과 규칙 기반 프로토타입을 소개합니다.">
+<link rel="canonical" href="https://sonserim.me.kr/project-05.html">
+<meta property="og:title" content="Review Tagging | CineVerse 관객 리뷰 감정 태깅 자동화 — 손세림">
+<meta property="og:description" content="CineVerse에 새 영화를 등록할 때 관객 리뷰에서 감정 태그를 추출하고 검수하는 AI 업무 자동화 기획과 규칙 기반 프로토타입을 소개합니다.">
+<meta property="og:url" content="https://sonserim.me.kr/project-05.html">
+<meta property="og:image" content="https://sonserim.me.kr/assets/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "@id": "https://sonserim.me.kr/project-05.html#project", "url": "https://sonserim.me.kr/project-05.html", "name": "Review Tagging | CineVerse 관객 리뷰 감정 태깅 자동화 — 손세림", "description": "CineVerse에 새 영화를 등록할 때 관객 리뷰에서 감정 태그를 추출하고 검수하는 AI 업무 자동화 기획과 규칙 기반 프로토타입을 소개합니다.", "author": {"@type": "Person", "name": "손세림", "@id": "https://sonserim.me.kr/#person"}, "isRelatedTo": {"@id": "https://sonserim.me.kr/project-03.html#project"}}</script>
+<link rel="stylesheet" href="/assets/serim.css">
+<link rel="stylesheet" href="/assets/review-tagging.css">
+</head><body class="tagging">
+<a href="#main" class="skip">본문 바로가기</a>
+<header class="wrap"><strong>AI WORKFLOW AUTOMATION     /     CINEVERSE</strong><nav><a href="/project-03.html">← CineVerse</a><a href="/#projects">프로젝트 목록 ↗</a></nav></header>
+<main class="wrap" id="main">
+<div class="opening">
+<h1 lang="en">Review Tagging</h1><h2>관객 리뷰로 새 영화의 감정 태그를 만들 수 있을까?</h2>
+<p>CineVerse에 영화를 추가할 때마다 운영자가 작품의 감정을 직접 분류해야 합니다. 이 반복 작업을 줄이기 위해 관객이 리뷰에 남긴 감정 표현을 모아 영화별 태그를 만드는 과정을 설계했습니다.</p><p class="note">AI 업무 자동화    ·    리뷰 분류 기준 설계    ·    Python과 Excel 프로토타입</p>
+<a class="jump" href="#workflow">자동화 과정 보기  ↓</a></div>
+
+<section id="workflow"><div class="tag">01   /   WORKFLOW</div><h2>신규 영화 등록부터 추천 반영까지</h2><p>영화를 등록하면 리뷰를 정리하고 감정별 비율을 계산합니다. 분류 결과를 검증한 뒤 기준을 통과한 영화만 CineVerse 추천에 사용하도록 설계했습니다.</p><dl><div><dt>01   리뷰 수집</dt><dd>영화 ID로 TMDB 리뷰를 조회하고 중복이나 광고성 문장을 제거합니다. 한국어 리뷰가 충분한지도 확인합니다.</dd></div><div><dt>02   감정 분류</dt><dd>리뷰에서 관객의 감정을 드러내는 표현을 찾습니다. 한 문장에 여러 감정이 있으면 해당 태그를 모두 기록합니다.</dd></div><div><dt>03   Excel 검수</dt><dd>영화별 감정 비율을 계산합니다. 검수자는 Excel에서 리뷰 원문과 태그를 붙인 근거를 읽고, 직접 분류한 정답과 비교합니다.</dd></div><div><dt>04   추천 반영</dt><dd>기준을 충족하면 영화별 태그를 JSON으로 만들어 추천 데이터베이스에 반영합니다. 미달하면 관리자가 오분류를 검토한 뒤 다시 분석합니다.</dd></div></dl>
+<p class="note">프로토타입에는 TMDB 수집 모듈과 Ollama 분석 옵션이 있습니다. 실제 수집과 모델 실행은 검증 전입니다.</p></section>
+
+<section id="classification"><div class="tag">02   /   CLASSIFICATION</div><h2>“슬퍼서 펑펑 울었다”는 부정적인 평가일까?</h2><p>영화에 만족했는지와 영화를 보며 어떤 감정을 느꼈는지는 따로 기록합니다. 감정의 근거가 부족하면 태그를 붙이지 않습니다.</p>
+<div class="scroll" role="region" aria-label="리뷰별 만족도와 관람 감정 예시" tabindex="0"><table><thead><tr><th scope="col">관객 리뷰 예시</th><th scope="col">영화 만족도</th><th scope="col">관람 감정</th></tr></thead><tbody>
+<tr><th scope="row">너무 슬퍼서 펑펑 울었다. 인생 영화다.</th><td>긍정</td><td>슬픔, 감동</td></tr>
+<tr><th scope="row">마음이 따뜻해지고 위로받았다.</th><td>긍정</td><td>위로</td></tr>
+<tr><th scope="row">너무 무서워서 잠을 못 잤다.</th><td>판단 보류</td><td>공포</td></tr>
+<tr><th scope="row">보는 내내 긴장감이 넘쳤다.</th><td>긍정 가능</td><td>긴장</td></tr>
+<tr><th scope="row">배우는 좋은데 스토리가 별로였다.</th><td>부정</td><td>분류 제외</td></tr>
+<tr><th scope="row">우울했는데 보고 나니 기분이 좋아졌다.</th><td>긍정</td><td>즐거움, 위로</td></tr>
+</tbody></table></div>
+<h3>초기 8개 감정에서 12개로 확장하는 안</h3><p>즐거움, 행복, 위로, 감동, 슬픔, 설렘, 긴장, 공포, 분노, 통쾌함, 여운, 희망</p></section>
+
+<section id="recommendation"><div class="tag">03   /   RECOMMENDATION</div><h2>같이 우울해도 보고 싶은 영화는 다를 수 있습니다</h2><p>CineVerse가 지금 기분과 관람 후 원하는 기분을 함께 묻도록 기획했습니다. 위로가 필요한 사람과 실컷 울고 싶은 사람에게 서로 다른 영화를 추천하기 위해서입니다.</p>
+<div class="scroll" role="region" aria-label="가상 리뷰의 감정별 비율" tabindex="0"><table><thead><tr><th scope="col">가상 리뷰 1,000건</th><th scope="col">위로</th><th scope="col">감동</th><th scope="col">슬픔</th><th scope="col">희망</th><th scope="col">즐거움</th></tr></thead><tbody>
+<tr><th scope="row">감정을 언급한 리뷰</th><td>620건</td><td>480건</td><td>350건</td><td>270건</td><td>120건</td></tr>
+<tr><th scope="row">전체 리뷰 중 비율</th><td>62%</td><td>48%</td><td>35%</td><td>27%</td><td>12%</td></tr>
+</tbody></table></div>
+<p class="caption">한 리뷰에 여러 감정을 기록하므로 비율의 합은 100%를 넘을 수 있습니다.</p><dl><div><dt>“위로받고 싶어.”</dt><dd>위로와 희망을 언급한 비율이 높은 영화를 우선 추천합니다. 위 예시에서는 리뷰 1,000건 중 620건이 위로를 언급했다는 점을 추천 이유로 보여 줍니다.</dd></div><div><dt>“실컷 울고 싶어.”</dt><dd>같은 우울한 기분이라도 슬픔과 감동을 많이 언급한 작품을 먼저 보여 줍니다. 관람 후에는 실제로 어떤 기분이 들었는지 물어봅니다.</dd></div></dl></section>
+
+<section id="prototype"><div class="tag">04   /   PROTOTYPE</div><h2>가상 리뷰 12건 중 10건이 수동 분류와 일치했습니다</h2>
+<div class="result"><strong>83.3%</strong><div><h3>규칙 기반 분류 예시</h3><p>리뷰 한 건에 붙은 태그가 정답과 모두 같을 때만 일치로 셌습니다. 실제 관객 리뷰를 사용한 AI 모델의 성능은 아직 측정하지 않았습니다.</p></div></div>
+<div class="scroll" role="region" aria-label="수동 분류와 자동 분류의 일치 여부 예시" tabindex="0"><table><thead><tr><th scope="col">판정 예시</th><th scope="col">사람이 붙인 태그</th><th scope="col">자동 분류 결과</th><th scope="col">판정</th></tr></thead><tbody>
+<tr><th scope="row">마음이 편해졌다</th><td>위로</td><td>위로</td><td>일치</td></tr>
+<tr><th scope="row">너무 무서웠다</th><td>공포</td><td>공포</td><td>일치</td></tr>
+<tr><th scope="row">손에 땀이 났다</th><td>긴장</td><td>감정 미검출</td><td>불일치</td></tr>
+<tr><th scope="row">슬프지만 위로받았다</th><td>슬픔, 위로</td><td>슬픔, 위로</td><td>일치</td></tr>
+</tbody></table></div><p class="note">다음 검수에서는 “손에 땀이 났다”처럼 감정 단어 없이도 긴장을 표현하는 문장을 따로 확인합니다.</p></section>
+
+<section id="validation"><div class="tag">05   /   VALIDATION</div><h2>정확도를 유지하면서 등록 시간을 줄일 수 있을까?</h2><p>같은 영화와 리뷰를 사용해 수작업과 자동화 과정을 비교할 계획입니다. 사람이 오분류를 수정하는 시간까지 포함해 영화 한 편을 등록하는 데 걸리는 시간을 잽니다.</p>
+<div class="scroll" role="region" aria-label="검증 목표" tabindex="0"><table><thead><tr><th scope="col">검증 항목</th><th scope="col">측정 방법</th><th scope="col">목표</th></tr></thead><tbody>
+<tr><th scope="row">리뷰별 완전 일치율</th><td>모든 감정 태그가 수동 정답과 일치한 리뷰의 비율</td><td>85% 이상</td></tr>
+<tr><th scope="row">감정 분류 Micro F1</th><td>전체 태그의 정밀도와 재현율을 합쳐 계산한 조화평균</td><td>0.85 이상</td></tr>
+<tr><th scope="row">데이터 구축 시간 단축률</th><td>수작업 대비 영화 한 편의 등록 시간이 줄어든 비율</td><td>80% 이상</td></tr>
+<tr><th scope="row">자동 등록 성공률</th><td>등록을 시도한 영화 중 자동 등록에 성공한 비율</td><td>95% 이상</td></tr>
+</tbody></table></div><h3>남은 검증</h3><p>실제 리뷰 수집, 언어 모델 실행, Windows에서 Excel 내보내기, CineVerse 서버 연동</p></section>
+</main><footer class="wrap"><a href="/project-03.html">← CineVerse로 돌아가기</a><a href="/#projects">프로젝트 목록으로 돌아가기 ↗</a></footer>
+<script src="/assets/analytics-config.js"></script><script src="/assets/analytics.js" defer></script>
+</body></html>

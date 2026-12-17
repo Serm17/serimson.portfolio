@@ -48,6 +48,6 @@
 #bioBack{overflow:auto}
 #front{height:auto;min-height:88%;padding-bottom:8px}
 
-.home .choice.desktop-mate{background:var(--blue)}
-.home .desktop-mate :is(span,small,a){color:white}
-.home .desktop-mate a:first-child:hover strong{text-decoration:underline;text-underline-offset:5px}
+.home .choice:is(.desktop-mate,.review-project){background:var(--blue)}
+.home :is(.desktop-mate,.review-project) :is(span,small,a){color:white}
+.home :is(.desktop-mate,.review-project) a:first-child:hover strong{text-decoration:underline;text-underline-offset:5px}
